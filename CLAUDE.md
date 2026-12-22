@@ -64,7 +64,7 @@ Everything DevOps runs on GitHub: Issues, Projects and Actions. No Azure DevOps 
 - Sign in with `ant auth login` on each Mac instead of storing an API key. If a key is ever needed, it goes in `.env` (git-ignored), never in Git or chat.
 
 - GitHub for boards and pipelines, not Azure DevOps (user's choice, 22 Dec 2026).
-- Open: make the repo public before G2? On GitHub Free, a private repo has no rulesets (checked: API 403), required reviewers or environment secrets. If public: scan the Git history for secrets first.
+- Repo goes public before G2 (user's choice, 22 Dec 2026), so rulesets, required reviewers and environment secrets work on GitHub Free. Git history scanned the same day: no secrets or email addresses in files. Everything committed is public, including these notes: check `git diff --staged` before each commit. In G3/G4, teach what a PR from a stranger's fork can and can't do in Actions.
 
 ## Setup on a new Mac
 
