@@ -41,9 +41,20 @@ A customer submits a claim with documents and photos. The agent extracts the fac
 - Milestone 2: document intake: forms and photos to validated JSON
 - Milestone 3: policy search through an MCP server (RAG, Azure AI Search); consider moving Claude to Microsoft Foundry here
 - Milestone 4: coordinator with policy, fraud and damage subagents
-- Milestone 5: tests, evaluations, tracing, CI
+- Milestone 5: evaluations in CI, tracing, security
 
 Any Azure resources get their own resource group, used only by this project.
+
+## GitHub track
+
+Everything DevOps runs on GitHub: Issues, Projects and Actions. No Azure DevOps (no Azure Boards, no Azure Pipelines, no `AB#` links).
+
+- G1 (after Lesson 1): Issues, milestones, labels and a GitHub Projects board. PRs close issues with `Closes #<n>`.
+- G2 (after G1): branches, PRs and a ruleset that protects `main`. Needs a public repo or a paid GitHub plan.
+- G3 (with Milestone 1): first Actions workflow: pytest on every PR, then make it a required check. Tests use a fake Claude client, so CI spends no API credits.
+- G4 (with Milestone 2): Claude Code in Actions: PR review with structured output (Architect exam: Claude Code in CI). Can run on the Pro plan with a `claude setup-token` token stored as an Actions secret, instead of API credits.
+- G5 (with Milestone 3): deploy to Azure with OIDC (no stored secrets) and an environment with a required reviewer.
+- G6 (with Milestone 5): evaluations in CI, reusable workflows, Dependabot and secret scanning.
 
 ## Decisions
 
@@ -51,6 +62,9 @@ Any Azure resources get their own resource group, used only by this project.
 - The user has Claude Pro: no API credits included. Plan: buy the $5 minimum, auto-reload off.
 - Practice model: Claude Haiku 5.5 (`claude-haiku-5-5`).
 - Sign in with `ant auth login` on each Mac instead of storing an API key. If a key is ever needed, it goes in `.env` (git-ignored), never in Git or chat.
+
+- GitHub for boards and pipelines, not Azure DevOps (user's choice, 22 Dec 2026).
+- Open: make the repo public before G2? On GitHub Free, a private repo has no rulesets (checked: API 403), required reviewers or environment secrets. If public: scan the Git history for secrets first.
 
 ## Setup on a new Mac
 
