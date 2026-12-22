@@ -85,10 +85,13 @@ ant auth login
 - Lesson 1 Part B **given, not started**: pin `anthropic==2.24.0` and `pytest==9.2.0` in `requirements.txt` (drop `python-dotenv`), then `lesson1_first_call.py`.
   - Skeleton blanks: model ID, message role, block type `text`, `stop_reason`.
   - Then: predict and test `max_tokens=20`, and work out the first run's cost ($0.10 per million input tokens, $0.50 per million output).
+- 22 Dec 2026, Mac mini (later): repo made public, secret scanning + push protection on, PRs #1-#3 merged. API credits bought. `ant` installed and signed in on the mini. No code written yet; the user then moved to the Air.
+  - Open quiz question: does `.gitignore` still protect `.env` if it was already committed once? Why or why not?
 - Five diagnostic exam questions were asked at the start and not answered. Offer them again later.
 
 ## Next
 
-1. Buy API credits, install `ant` and sign in on the Mac mini (not installed as of 22 Dec).
-2. Set up the MacBook Air (not checked yet).
-3. Lesson 1 Part B. Review the code before the user commits it.
+1. On the MacBook Air: follow "Setup on a new Mac" (choose the **Default** workspace when `ant` asks), then check with `ant auth status`.
+2. Ask the user to confirm auto-reload is off on the Console Billing page (it was preselected at purchase).
+3. Lesson 1 Part B on branch `feature/first-call`. The user hasn't created any files for it yet: give the skeleton again. Review the code before the user commits it.
+4. Then G1 (Issues + Projects board).
